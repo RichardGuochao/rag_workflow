@@ -1,0 +1,23 @@
+# Cloudflare Worker configuration for RAG RPC service
+# See: https://developers.cloudflare.com/workers/wrangler/configuration/
+
+name = "rag-workflow"
+main = "worker/entry.py"
+compatibility_flags = ["python_workers"]
+compatibility_date = "2025-01-01"
+
+# Environment variables (non-secret)
+[vars]
+COLLECTION_NAME = "rag_documents"
+
+# Workers AI binding for embeddings (@cf/baai/bge-small-en-v1.5 = 384 dims)
+[ai]
+binding = "AI"
+
+# Vectorize index - create with: wrangler vectorize create rag-index --dimensions=384 --metric=cosine
+[[vectorize]]
+binding = "VECTORIZE"
+index_name = "rag-index"
+
+# Secrets (set via: wrangler secret put OPENROUTER_API_KEY)
+# Optional: OPENAI_API_KEY, DEEPSEEK_API_KEY, etc. for LLM routes

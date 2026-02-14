@@ -1,0 +1,60 @@
+rag:
+  chunking:
+    strategy: recursive
+    chunk_size: 1000
+    chunk_overlap: 200
+  embeddings:
+    default: sentence_transformers
+    batch_size: 32
+    providers:
+      sentence_transformers:
+        model_name: sentence-transformers/all-MiniLM-L6-v2
+        enabled: true
+      openai:
+        model_name: text-embedding-3-small
+        enabled: false
+      cohere:
+        model_name: embed-english-v3.0
+        enabled: false
+  vector_db:
+    provider: chroma
+    collection_name: rag_documents
+    persist_directory: ./chroma_db
+  retrieval:
+    top_k: 5
+    max_context_tokens: 3000
+  generation:
+    route: openrouter
+    temperature: 0.2
+    max_output_tokens: 800
+    routes:
+      openrouter:
+        model: openai/gpt-4o-mini
+        base_url: https://openrouter.ai/api/v1
+        api_key_env: OPENROUTER_API_KEY
+        enabled: true
+      openai:
+        model: gpt-4o-mini
+        base_url: https://api.openai.com/v1
+        api_key_env: OPENAI_API_KEY
+        enabled: false
+      kimi:
+        model: moonshot-v1-8k
+        base_url: https://api.moonshot.cn/v1
+        api_key_env: KIMI_API_KEY
+        enabled: false
+      deepseek:
+        model: deepseek-chat
+        base_url: https://api.deepseek.com/v1
+        api_key_env: DEEPSEEK_API_KEY
+        enabled: false
+      qwencoder:
+        model: qwen-coder-plus-latest
+        base_url: https://dashscope.aliyuncs.com/compatible-mode/v1
+        api_key_env: DASHSCOPE_API_KEY
+        enabled: false
+      gemini:
+        model: gemini-2.0-flash
+        base_url: https://generativelanguage.googleapis.com/v1beta/openai/
+        api_key_env: GEMINI_API_KEY
+        enabled: false
